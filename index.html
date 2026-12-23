@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f5fc">
+  <meta name="description" content="Bloomora — your life, beautifully organized.">
+  <title>Bloomora — Personal Student & Finance Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand auth-brand"><div class="brand-icon">✿</div><div><b>Bloomora</b><small>YOUR LITTLE SPACE</small></div></div>
+      <div class="auth-intro">
+        <p class="eyebrow">WELCOME TO YOUR SPACE</p>
+        <h1 id="authHeading">A little space to bloom.</h1>
+        <p id="authSub">Sign in to organize your school life and money on this device.</p>
+      </div>
+      <form id="authForm">
+        <label id="nameWrap" class="field-wrap hidden">Display name<input id="displayName" type="text" autocomplete="name" placeholder="Your name"></label>
+        <label class="field-wrap">Email address<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label class="field-wrap">Password<input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></label>
+        <button class="btn primary wide" id="authSubmit" type="submit">Sign in</button>
+      </form>
+      <p class="auth-switch"><span id="switchText">New to Bloomora?</span> <button id="switchAuth" class="link-btn" type="button">Create an account</button></p>
+      <p class="tiny muted center">Your data stays in this browser on this device.</p>
+      <div id="authMessage" class="message" role="status"></div>
+    </div>
+    <div class="auth-decoration decor-one">☁</div><div class="auth-decoration decor-two">✧</div>
+  </div>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Bloomora home"><div class="brand-icon">✿</div><div><b>Bloomora</b><small>YOUR LITTLE SPACE</small></div></a>
+      <p class="nav-label">YOUR SPACE</p>
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="overview"><span>⌂</span>Overview</button>
+        <p class="nav-label nav-gap">STUDENTHUB</p>
+        <button class="nav-item" data-page="subjects"><span>▤</span>Subjects</button>
+        <button class="nav-item" data-page="schedule"><span>▦</span>Schedule</button>
+        <button class="nav-item" data-page="assignments"><span>✓</span>Assignments</button>
+        <button class="nav-item" data-page="grades"><span>✧</span>My Grades</button>
+        <p class="nav-label nav-gap">MONEYTRACK</p>
+        <button class="nav-item" data-page="finance"><span>♡</span>Overview</button>
+        <button class="nav-item" data-page="transactions"><span>↕</span>Transactions</button>
+        <button class="nav-item" data-page="savings"><span>🌱</span>Savings goals</button>
+        <p class="nav-label nav-gap">PERSONAL</p>
+        <button class="nav-item" data-page="notes"><span>▧</span>My Notes</button>
+        <button class="nav-item" data-page="settings"><span>⚙</span>Settings</button>
+      </nav>
+      <div class="sidebar-bottom"><span>☁️</span><b>Little steps matter.</b><small>You are growing at your own pace.</small></div>
+      <button id="signOutBtn" class="signout">↪ &nbsp; Sign out</button>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="top-left"><button id="menuBtn" class="menu-btn" aria-label="Open menu">☰</button><div><p class="eyebrow" id="sectionEyebrow">YOUR PERSONAL DASHBOARD</p><h1 id="pageTitle">Overview</h1></div></div>
+        <div class="top-right"><span class="date-pill" id="todayLabel"></span><div class="avatar" id="avatar">B</div></div>
+      </header>
+
+      <section class="page active" id="page-overview">
+        <div class="hero">
+          <div><p class="hero-kicker">A FRESH START, EVERY DAY</p><h2 id="welcomeTitle">Hello, daydreamer ✨</h2><p>Make today a little more lovely. One step at a time.</p><small id="fullDate"></small></div>
+          <div class="hero-art">🌷</div>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-head">Pending assignments <span>📚</span></div><strong id="statAssignments">0</strong><small>Keep your learning blooming</small></article>
+          <article class="stat-card"><div class="stat-head">Completed tasks <span>🌸</span></div><strong id="statCompleted">0</strong><small>Little wins count</small></article>
+          <article class="stat-card"><div class="stat-head">Current balance <span>💗</span></div><strong class="money-value" id="statBalance">Rp0</strong><small>Based on your transactions</small></article>
+        </div>
+        <div class="two-col">
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">STUDENTHUB</p><h3>Upcoming assignments</h3></div><button class="text-btn" data-go="assignments">See all →</button></div><div id="overviewAssignments" class="list-area empty-state">No assignments yet.</div></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">MONEYTRACK</p><h3>Money snapshot</h3></div><button class="text-btn" data-go="finance">Details →</button></div><div class="money-summary"><div><small>Total income</small><b class="income" id="overviewIncome">Rp0</b></div><div><small>Total expenses</small><b class="expense" id="overviewExpense">Rp0</b></div></div><div class="soft-note">A little planning today can make tomorrow feel lighter. ☁️</div></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">YOUR PERSONAL SPACE</p><h3>Quick actions</h3></div></div><div class="quick-actions"><button data-go="assignments">＋ Add assignment</button><button data-go="transactions">＋ Add transaction</button><button data-go="savings">＋ Savings goal</button><button data-go="notes">＋ Write a note</button></div></article>
+      </section>
+
+      <section class="page" id="page-subjects">
+        <div class="panel"><div class="panel-heading"><div><p class="eyebrow">STUDENTHUB</p><h3>My subjects</h3><p class="muted">Keep your school subjects organized.</p></div></div>
+          <form id="subjectForm" class="inline-form"><input name="name" required placeholder="Subject name"><input name="teacher" placeholder="Teacher (optional)"><button class="btn primary">Add subject</button></form><div id="subjectsList" class="card-grid empty-state">No subjects added yet.</div>
+        </div>
+      </section>
+
+      <section class="page" id="page-schedule">
+        <div class="panel"><div class="panel-heading"><div><p class="eyebrow">STUDENTHUB</p><h3>Class schedule</h3><p class="muted">Build your weekly school routine.</p></div></div>
+          <form id="scheduleForm" class="inline-form"><select name="day" required><option value="">Choose day</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select><input name="time" type="time" aria-label="Time" required><input name="subject" placeholder="Subject" required><button class="btn primary">Add schedule</button></form><div id="scheduleList" class="list-area empty-state">No schedule added yet.</div>
+        </div>
+      </section>
+
+      <section class="page" id="page-assignments">
+        <div class="panel"><div class="panel-heading"><div><p class="eyebrow">STUDENTHUB</p><h3>Assignments</h3><p class="muted">Track homework, projects, and deadlines.</p></div></div>
+          <form id="assignmentForm" class="form-grid"><input name="title" required placeholder="Assignment title"><input name="subject" placeholder="Subject"><input name="due_date" type="date"><select name="status"><option value="pending">To do</option><option value="done">Completed</option></select><button class="btn primary">Add assignment</button></form><div id="assignmentsList" class="list-area empty-state">No assignments yet.</div>
+        </div>
+      </section>
+
+      <section class="page" id="page-grades">
+        <div class="panel"><div class="panel-heading"><div><p class="eyebrow">STUDENTHUB</p><h3>My grades</h3><p class="muted">Record your results and follow your progress.</p></div><div class="grade-average">Average <b id="gradeAverage">—</b></div></div>
+          <form id="gradeForm" class="inline-form"><input name="subject" required placeholder="Subject"><input name="assessment" placeholder="Assessment"><input name="score" type="number" min="0" max="100" step="0.01" required placeholder="Score (0–100)"><button class="btn primary">Save grade</button></form><div id="gradesList" class="list-area empty-state">No grades recorded yet.</div>
+        </div>
+      </section>
+
+      <section class="page" id="page-finance">
+        <div class="stat-grid finance-stats">
+          <article class="stat-card"><div class="stat-head">Current balance <span>💜</span></div><strong id="financeBalance">Rp0</strong><small>Income minus expenses</small></article>
+          <article class="stat-card"><div class="stat-head">Total income <span>🌷</span></div><strong class="income" id="financeIncome">Rp0</strong><small>Money received</small></article>
+          <article class="stat-card"><div class="stat-head">Total expenses <span>🧁</span></div><strong class="expense" id="financeExpense">Rp0</strong><small>Money spent</small></article>
+        </div>
+        <div class="panel"><div class="panel-heading"><div><p class="eyebrow">MONEYTRACK</p><h3>Add a transaction</h3><p class="muted">Record money coming in or going out.</p></div></div>
+          <form id="transactionForm" class="form-grid"><select name="type"><option value="income">Income</option><option value="expense">Expense</option></select><input name="amount" type="text" inputmode="numeric" required placeholder="Amount (Rp)"><input name="category" required placeholder="Category, e.g. Allowance"><input name="description" placeholder="Description (optional)"><input name="transaction_date" type="date" required><button class="btn primary">Save transaction</button></form>
+        </div>
+        <div class="panel"><div class="panel-heading"><div><p class="eyebrow">YOUR MONEY</p><h3>Recent transactions</h3></div><button class="text-btn" data-go="transactions">View all →</button></div><div id="financeRecent" class="list-area empty-state">No transactions yet.</div></div>
+      </section>
+
+      <section class="page" id="page-transactions">
+        <div class="panel"><div class="panel-heading"><div><p class="eyebrow">MONEYTRACK</p><h3>Transaction history</h3><p class="muted">Your income and expenses in one place.</p></div></div><div id="transactionsList" class="list-area empty-state">No transactions yet.</div></div>
+      </section>
+
+      <section class="page" id="page-savings">
+        <div class="panel"><div class="panel-heading"><div><p class="eyebrow">MONEYTRACK</p><h3>Savings goals</h3><p class="muted">Small savings can grow into something meaningful.</p></div></div>
+          <form id="savingsForm" class="inline-form"><input name="title" required placeholder="Goal, e.g. New headphones"><input name="target_amount" type="text" inputmode="numeric" required placeholder="Target amount (Rp)"><input name="saved_amount" type="text" inputmode="numeric" value="0" placeholder="Already saved (Rp)"><button class="btn primary">Create goal</button></form><div id="savingsList" class="card-grid empty-state">No savings goals yet.</div>
+        </div>
+      </section>
+
+      <section class="page" id="page-notes">
+        <div class="panel"><div class="panel-heading"><div><p class="eyebrow">PERSONAL SPACE</p><h3>My notes</h3><p class="muted">Save reminders and little thoughts.</p></div></div>
+          <form id="noteForm" class="note-form"><input name="title" placeholder="Note title"><textarea name="content" required placeholder="Write something to remember..."></textarea><button class="btn primary">Save note</button></form><div id="notesList" class="card-grid empty-state">No notes yet.</div>
+        </div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="panel settings-panel"><div class="panel-heading"><div><p class="eyebrow">PERSONAL SPACE</p><h3>Settings</h3><p class="muted">Your account and preferences.</p></div></div><div class="settings-row"><span>Signed in as</span><b id="settingsEmail">—</b></div><div class="settings-row"><span>Display name</span><input id="settingsName" placeholder="Your name"></div><div class="settings-row"><span>Currency</span><b>Indonesian Rupiah (IDR)</b></div><button class="btn primary" id="saveProfile">Save profile</button><div class="settings-row"><span>Backup data</span><button class="btn primary" type="button" id="exportBtn">Download backup</button></div><div class="settings-row"><span>Pulihkan backup</span><input id="importFile" type="file" accept=".json,application/json"></div><div class="privacy-note">🔒 Data hanya tersimpan di browser ini (tidak di server). Siapa pun yang memegang perangkat ini bisa saja mengaksesnya. Simpan file backup di tempat aman.</div></div>
+      </section>
+      <footer class="footer">Made with a little love and lots of lavender ✿ <span>Bloomora</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
