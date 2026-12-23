@@ -135,12 +135,13 @@
       </section>
 
       <section class="page" id="page-settings">
-        <div class="panel settings-panel"><div class="panel-heading"><div><p class="eyebrow">PERSONAL SPACE</p><h3>Settings</h3><p class="muted">Your account and preferences.</p></div></div><div class="settings-row"><span>Signed in as</span><b id="settingsEmail">—</b></div><div class="settings-row"><span>Display name</span><input id="settingsName" placeholder="Your name"></div><div class="settings-row"><span>Currency</span><b>Indonesian Rupiah (IDR)</b></div><button class="btn primary" id="saveProfile">Save profile</button><div class="settings-row"><span>Backup data</span><button class="btn primary" type="button" id="exportBtn">Download backup</button></div><div class="settings-row"><span>Pulihkan backup</span><input id="importFile" type="file" accept=".json,application/json"></div><div class="privacy-note">🔒 Data hanya tersimpan di browser ini (tidak di server). Siapa pun yang memegang perangkat ini bisa saja mengaksesnya. Simpan file backup di tempat aman.</div></div>
+        <div class="panel settings-panel"><div class="panel-heading"><div><p class="eyebrow">PERSONAL SPACE</p><h3>Settings</h3><p class="muted">Your account and preferences.</p></div></div><div class="settings-row"><span>Signed in as</span><b id="settingsEmail">—</b></div><div class="settings-row"><span>Display name</span><input id="settingsName" placeholder="Your name"></div><div class="settings-row"><span>Currency</span><b>Indonesian Rupiah (IDR)</b></div><button class="btn primary" id="saveProfile">Save profile</button><div class="settings-row"><span>Bahasa / Language</span><select id="langSelect"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select></div><div class="settings-row"><span>Backup data</span><button class="btn primary" type="button" id="exportBtn">Download backup</button></div><div class="settings-row"><span>Pulihkan backup</span><input id="importFile" type="file" accept=".json,application/json"></div><div class="privacy-note">🔒 Data hanya tersimpan di browser ini (tidak di server). Siapa pun yang memegang perangkat ini bisa saja mengaksesnya. Simpan file backup di tempat aman.</div></div>
       </section>
       <footer class="footer">Made with a little love and lots of lavender ✿ <span>Bloomora</span></footer>
     </main>
   </div>
   <div id="toast" class="toast" role="status"></div>
+  <script src="i18n.js"></script>
   <script type="module" src="app.js"></script>
 </body>
 </html>

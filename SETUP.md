@@ -12,7 +12,7 @@ Use a local server rather than opening `index.html` by double-clicking.
 
 ## Publish on GitHub Pages
 1. Create a GitHub repository, for example `bloomora`.
-2. Upload `index.html`, `style.css`, `app.js`, `manifest.webmanifest`, `sw.js`, `icon.svg`, `icon-192.png`, and `icon-512.png`.
+2. Upload `index.html`, `style.css`, `app.js`, `i18n.js`, `manifest.webmanifest`, `sw.js`, `icon.svg`, `icon-192.png`, and `icon-512.png`.
 3. In **Settings → Pages**, publish the `main` branch from the root folder.
 4. Open the HTTPS GitHub Pages URL and create a local account.
 

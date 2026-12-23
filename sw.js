@@ -1,5 +1,5 @@
-const CACHE_NAME = "bloomora-shell-v2";
-const APP_FILES = ["./", "./index.html", "./style.css", "./app.js", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
+const CACHE_NAME = "bloomora-shell-v3";
+const APP_FILES = ["./", "./index.html", "./style.css", "./app.js", "./i18n.js", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(APP_FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("bloomora-") && k !== CACHE_NAME).map(k => caches.delete(k))))); self.clients.claim(); });
 // Online: ambil versi terbaru. Offline: pakai cache.
